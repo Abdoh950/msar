@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <rect width="640" height="200" rx="24" fill="#0B132B"/>
+  <rect x="24" y="24" width="152" height="152" rx="36" fill="#1D4ED8"/>
+  <path d="M58 136 V80 C58 67 71 60 82 68 L100 82 L118 68 C129 60 142 67 142 80 V136" fill="none" stroke="#F8FAFC" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 136 V100 L100 115 L122 100 V136" fill="none" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="56" r="6" fill="#E2E8F0"/>
+  <text x="206" y="102" font-family="Cairo, Arial, sans-serif" font-size="52" font-weight="800" fill="#F8FAFC">MASAR | مسار</text>
+  <text x="208" y="142" font-family="Cairo, Arial, sans-serif" font-size="21" font-weight="600" fill="#E2E8F0">MASAR ACCOUNTING</text>
+</svg>

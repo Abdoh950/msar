@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="spGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#spGrad)"/>
+  <circle cx="540" cy="820" r="240" fill="#1E40AF" opacity="0.28"/>
+  <rect x="400" y="680" width="280" height="280" rx="68" fill="#0B132B" stroke="#0EA5E9" stroke-width="4"/>
+  <path d="M460 882 V780 C460 758 480 747 497 760 L540 794 L583 760 C600 747 620 758 620 780 V882" fill="none" stroke="#F8FAFC" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M498 882 V816 L540 848 L582 816 V882" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="540" cy="738" r="12" fill="#E2E8F0"/>
+  <text x="540" y="1055" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="76" font-weight="800" fill="#F8FAFC">MASAR | مسار</text>
+  <text x="540" y="1125" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="32" font-weight="600" fill="#E2E8F0">MASAR Accounting</text>
+</svg>

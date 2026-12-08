@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <!-- Geometric M / Path Ribbon -->
+  <path d="M116 364 V188 C116 154 148 136 176 156 L256 218 L336 156 C364 136 396 154 396 188 V364" fill="none" stroke="url(#pathGrad)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner ascending trajectory node -->
+  <path d="M182 364 V254 L256 308 L330 254 V364" fill="none" stroke="#0EA5E9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="138" r="18" fill="#F8FAFC"/>
+</svg>

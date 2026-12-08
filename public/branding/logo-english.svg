@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180">
+  <rect x="20" y="18" width="144" height="144" rx="34" fill="#1D4ED8"/>
+  <path d="M52 126 V72 C52 59 65 52 75 60 L92 74 L109 60 C119 52 132 59 132 72 V126" fill="none" stroke="#F8FAFC" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 126 V92 L92 106 L112 92 V126" fill="none" stroke="#0EA5E9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="50" r="6" fill="#E2E8F0"/>
+  <text x="190" y="96" font-family="Cairo, Arial, sans-serif" font-size="54" font-weight="800" fill="#0B132B">MASAR</text>
+  <text x="192" y="136" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="600" fill="#1E40AF">ACCOUNTING</text>
+</svg>

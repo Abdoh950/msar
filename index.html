@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B132B">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" sizes="any" href="./favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مسار | إدارة الحسابات">
+<meta property="og:description" content="إدارة الديون والعملاء والموردين والمصروفات — كل حساب له مسار واضح">
+<meta property="og:image" content="./og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مسار">
+<meta name="description" content="مسار — إدارة الديون والعملاء والموردين والمصروفات، يعمل دون إنترنت مع مزامنة تلقائية">
+<title>MASAR | مسار — المحاسبة والإدارة المالية</title>
+<link rel="preload" href="./splash-bg.png?v=22" as="image">
+<link rel="stylesheet" href="./css/design-system.css?v=22">
+<link rel="stylesheet" href="./css/styles.css?v=22">
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="sm"><img src="./logo-mark-transparent-512.png?v=22" alt="مسار"></div>
+  <h1>مسار</h1><p>كل حساب له مسار واضح</p>
+  <div class="bar"><i></i></div>
+  <span class="ver">النسخة 1.0 · يعمل دون إنترنت</span>
+</div>
+
+<div id="auth" class="auth" hidden>
+  <div class="auth-card">
+    <div class="auth-logo" style="background:none;box-shadow:none">
+      <img src="./logo-mark-transparent-512.png?v=22" alt="مسار" width="64" height="64" style="border-radius:19px;display:block" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'م'}))">
+    </div>
+    <h1 id="authTitle">تسجيل الدخول</h1>
+    <p class="auth-sub" id="authSub">أدخل بياناتك للوصول إلى حساباتك.</p>
+    <form id="authForm" novalidate>
+      <label class="field" id="fName" hidden><span>الاسم</span><input name="name" autocomplete="name" placeholder="مثال: أحمد محمد"></label>
+      <label class="field" id="fEmail"><span>البريد الإلكتروني</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+      <label class="field" id="fPass"><span>كلمة المرور</span><input name="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل"></label>
+      <label class="field" id="fPass2" hidden><span>تأكيد كلمة المرور</span><input name="password2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"></label>
+      <div class="auth-msg" id="authMsg"></div>
+      <button class="btn auth-submit" id="authSubmit" type="submit">دخول</button>
+    </form>
+    <div class="auth-links">
+      <button type="button" id="toRegister">إنشاء حساب جديد</button>
+      <button type="button" id="toForgot">نسيت كلمة المرور؟</button>
+      <button type="button" id="toLogin" hidden>رجوع لتسجيل الدخول</button>
+    </div>
+    <div class="auth-note">كلمة المرور تُشفَّر داخل Supabase Auth، وكل مستخدم يرى بياناته فقط عبر سياسات RLS. بعد أول دخول يعمل التطبيق بالكامل دون إنترنت.</div>
+  </div>
+  <p class="auth-foot">مسار · نسخة 1.0</p>
+</div>
+
+<div class="shell" id="appShell" hidden>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" style="background:none;box-shadow:none;padding:0">
+        <img src="./icon-header-96.png?v=22" alt="MASAR | مسار" width="40" height="40" style="border-radius:12px;display:block">
+      </div>
+      <div><b id="headerOrgName">MASAR | مسار</b><small id="headerSubTitle">MASAR Accounting</small></div>
+    </div>
+    <span class="pill" id="syncBadge">جارٍ التهيئة…</span>
+    <button class="icon" id="notifBtn" title="الإشعارات">🔔</button>
+    <button class="icon" id="install" hidden title="تثبيت">↓</button>
+    <button class="icon" id="profileBtn" title="الملف الشخصي">م</button>
+  </header>
+  <main class="main">
+    <div id="view"><div class="empty">جارٍ تحميل بياناتك…</div></div>
+  </main>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <button class="active" data-nav="home">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      <small>الرئيسية</small>
+    </button>
+    <button data-nav="tx">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+      <small>العمليات</small>
+    </button>
+    <button data-nav="cash">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+      <small>الصندوق</small>
+    </button>
+    <button type="button" class="nav-fab" id="quickAddFab" title="إضافة معاملة سريعة" aria-label="إضافة معاملة سريعة">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button data-nav="people">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <small>الأطراف</small>
+    </button>
+    <button data-nav="reports">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+      <small>التقارير</small>
+    </button>
+    <button data-nav="more">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <small>المزيد</small>
+    </button>
+  </nav>
+</div>
+
+<dialog id="modal" class="modal">
+  <form id="modalForm" novalidate>
+    <div class="mhead">
+      <div><p class="eyebrow">مسار</p><h2 id="modalTitle">إضافة</h2></div>
+      <button type="button" class="close" id="close">×</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="mfoot" id="modalFoot"></div>
+  </form>
+</dialog>
+
+<input id="restoreFile" type="file" accept="application/json,.json" hidden>
+<div class="toast" id="toast"></div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
